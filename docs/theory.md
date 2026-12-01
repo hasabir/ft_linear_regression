@@ -82,24 +82,24 @@
         
         This transformation ensures the resulting data has a mean of 0 and a standard deviation of 1.
         
-     ### When should you standardize data?
+     ### When should we standardize data?
         
         Standardization is most appropriate in the following cases:
         
         - **Gradient-based Algorithms**: [Support Vector Machine (SVM)](https://scikit-learn.org/stable/modules/svm.html) requires standardized data for optimal performance. While linear regression and logistic regression don't strictly require standardization, they benefit from it when features have widely varying magnitudes. This ensures balanced feature contributions and improves optimization.
         - **Dimensionality Reduction**: Standardization is crucial in dimensionality reduction techniques like [PCA](https://www.datacamp.com/tutorial/principal-component-analysis-in-python) because PCA finds directions of maximum variance in the data. Mean normalization alone isn't enough since PCA considers both mean and variance—different feature scales would skew the analysis.
     - **How to know when to normalize data and when to standardize it?**
-        1. **Understand your model's requirements:**
+        1. **Understand the model's requirements:**
             - Normalization is often preferred for models like k-NN, SVM, and neural networks.
             - Standardization is typically better for models like logistic regression, PCA, or linear discriminant analysis (LDA).
-        2. **Experimentation:** If you're unsure, try both techniques and evaluate the performance.
+        2. **Experimentation:** If unsure, try both techniques and evaluate the performance.
         3. **Hybrid approach:** In some cases, you might normalize some features and standardize others, depending on their distributions and importance.
         4. **Inspect the data:**
             - If features vary in range or units, consider normalization.
             - If features need centering around zero with equal variance, standardize.
     ### Postprocessing predictions 
 
-    Postprocessing predictions is a technique to refine or adjust the output of your model after it has made a prediction. In your case, this involves ensuring the predicted car prices are realistic and within acceptable limits. Here’s a deeper dive into the concept and how it applies to your situation:
+    Postprocessing predictions is a technique to refine or adjust the output of your model after it has made a prediction. In our case, this involves ensuring the predicted car prices are realistic and within acceptable limits. Here’s a deeper dive into the concept and how it applies to your situation:
     - **Why Postprocess Predictions?**
         - *Prevent Unrealistic Values*:
             Linear regression can produce predictions outside the logical range (e.g., negative prices), especially for inputs outside the training data range.
